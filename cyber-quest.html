@@ -1,0 +1,223 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>CYBER QUEST | TECHVERSE</title>
+<style>
+*{box-sizing:border-box}
+body{
+ margin:0;
+ background:#071426;
+ color:white;
+ font-family:Arial,sans-serif;
+ text-align:center;
+ padding:20px;
+}
+.container{
+ max-width:650px;
+ margin:25px auto;
+ background:#112943;
+ border:1px solid #285077;
+ border-radius:18px;
+ padding:25px;
+}
+h1{color:#55d6ff}
+p{color:#c5d6e8;line-height:1.6}
+.question{
+ font-size:21px;
+ margin:25px 0;
+}
+button{
+ display:block;
+ width:100%;
+ padding:14px;
+ margin:10px 0;
+ border:1px solid #39719e;
+ border-radius:10px;
+ background:#183c60;
+ color:white;
+ font-size:16px;
+ cursor:pointer;
+}
+button:hover{background:#245b89}
+button:disabled{cursor:default;opacity:.8}
+#feedback{font-weight:bold;margin:20px 0}
+#next,#restart{background:#087d78}
+.small{color:#8fb2d0;font-size:13px}
+a{color:#55d6ff;text-decoration:none}
+</style>
+</head>
+<body>
+
+<div class="container">
+ <h1>🛡️ CYBER QUEST</h1>
+ <p>Become a Cyber Detective!</p>
+
+ <div id="game">
+  <p id="progress"></p>
+  <div class="question" id="question"></div>
+  <div id="answers"></div>
+  <div id="feedback"></div>
+  <button id="next" onclick="nextQuestion()" hidden>
+   NEXT CHALLENGE →
+  </button>
+ </div>
+
+ <div id="result" hidden>
+  <h2>QUEST COMPLETED!</h2>
+  <h1 id="score"></h1>
+  <p id="message"></p>
+  <button id="restart" onclick="restartGame()">PLAY AGAIN</button>
+ </div>
+
+ <p class="small">ITC CLUB | Sharada International School, Latur</p>
+ <p><a href="index.html">← Back to TECHVERSE</a></p>
+</div>
+
+<script>
+const questions = [
+{
+ q:"You receive a message saying you won a free phone. It asks for your password. What should you do?",
+ a:["Share your password","Ignore and report it","Forward it to everyone"],
+ c:1,
+ e:"Never share passwords. Unexpected prize messages can be scams."
+},
+{
+ q:"Which password is the strongest?",
+ a:["123456","password","A long, unique password"],
+ c:2,
+ e:"Long, unique passwords are harder to guess."
+},
+{
+ q:"A stranger asks for your home address in an online game. What should you do?",
+ a:["Share it","Do not share and tell a trusted adult","Ask for their address first"],
+ c:1,
+ e:"Keep personal information private online."
+},
+{
+ q:"What does HTTPS in a website address indicate?",
+ a:["The connection is encrypted","The website is always genuine","The website is free"],
+ c:0,
+ e:"HTTPS protects information in transit, but does not guarantee a website is trustworthy."
+},
+{
+ q:"You receive an unexpected attachment from an unknown sender. What is safest?",
+ a:["Open it immediately","Download it","Do not open it; report or delete it"],
+ c:2,
+ e:"Unexpected attachments may contain harmful files."
+},
+{
+ q:"Someone online threatens to share your private information. What should you do?",
+ a:["Stay silent","Save evidence and tell a trusted adult","Send them more information"],
+ c:1,
+ e:"Seek help from a trusted adult and use the platform's reporting tools."
+},
+{
+ q:"What is phishing?",
+ a:["A computer game","A trick to steal personal information","A type of keyboard"],
+ c:1,
+ e:"Phishing uses deceptive messages or websites to steal information."
+},
+{
+ q:"You are using a public computer. What should you do after using your account?",
+ a:["Log out completely","Leave it open","Save your password"],
+ c:0,
+ e:"Always sign out and avoid saving passwords on shared computers."
+},
+{
+ q:"A website asks for your OTP over chat. What should you do?",
+ a:["Share it quickly","Never share it","Post it publicly"],
+ c:1,
+ e:"Never share OTPs. They are meant only for your own secure verification."
+},
+{
+ q:"What should you do if you see cyberbullying?",
+ a:["Join in","Share it further","Save evidence, report it and seek help"],
+ c:2,
+ e:"Do not participate. Report the behaviour and seek support."
+}
+];
+
+let current=0;
+let points=0;
+let answered=false;
+
+function loadQuestion(){
+ answered=false;
+ document.getElementById("feedback").textContent="";
+ document.getElementById("next").hidden=true;
+ document.getElementById("progress").textContent=
+ "CHALLENGE "+(current+1)+" / "+questions.length;
+
+ const q=questions[current];
+ document.getElementById("question").textContent=q.q;
+
+ const area=document.getElementById("answers");
+ area.innerHTML="";
+
+ q.a.forEach((answer,index)=>{
+  const btn=document.createElement("button");
+  btn.textContent=answer;
+  btn.onclick=()=>checkAnswer(index,btn);
+  area.appendChild(btn);
+ });
+}
+
+function checkAnswer(index,button){
+ if(answered)return;
+ answered=true;
+
+ const q=questions[current];
+ const buttons=document.querySelectorAll("#answers button");
+
+ buttons.forEach((b,i)=>{
+  b.disabled=true;
+  if(i===q.c)b.style.border="2px solid #53dfaa";
+ });
+
+ if(index===q.c){
+  points++;
+  document.getElementById("feedback").textContent="✅ CORRECT! "+q.e;
+ }else{
+  document.getElementById("feedback").textContent="❌ NOT QUITE. "+q.e;
+  button.style.border="2px solid #ff7777";
+ }
+
+ document.getElementById("next").hidden=false;
+}
+
+function nextQuestion(){
+ current++;
+ if(current<questions.length){
+  loadQuestion();
+ }else{
+  showResult();
+ }
+}
+
+function showResult(){
+ document.getElementById("game").hidden=true;
+ document.getElementById("result").hidden=false;
+ document.getElementById("score").textContent=
+ points+" / "+questions.length;
+
+ document.getElementById("message").textContent=
+ points===10?"Perfect! You are a Cyber Champion!":
+ points>=7?"Great work! You are becoming a Cyber Detective!":
+ "Good effort! Learn the safety tips and try again!";
+}
+
+function restartGame(){
+ current=0;
+ points=0;
+ document.getElementById("result").hidden=true;
+ document.getElementById("game").hidden=false;
+ loadQuestion();
+}
+
+loadQuestion();
+</script>
+</body>
+</html>
