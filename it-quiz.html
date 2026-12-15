@@ -27,23 +27,35 @@ button{
 button:hover:not(:disabled){background:#245982}
 button:disabled{opacity:.65;cursor:default}
 .primary{background:#16c5eb;color:#06182b;font-weight:bold}
+.lang{
+ width:31%;display:inline-block;
+ padding:12px 5px;font-weight:bold;
+}
+.lang.active{background:#16c5eb;color:#06182b}
 #quiz,#result{display:none}
-#feedback{min-height:25px;font-weight:bold}
+#feedback{min-height:25px;font-weight:bold;line-height:1.5}
 .small{color:#9bb9d3;font-size:13px}
 </style>
 </head>
 <body>
+
 <header>
  <div class="logo">✦ TECHVERSE ✦</div>
  <h1>💻 IT QUIZ ARENA</h1>
- <p class="small">Test your technology knowledge!</p>
+ <p class="small" id="subtitle">Test your technology knowledge!</p>
 </header>
 
 <main>
  <section class="panel" id="start">
-  <h2>Welcome, Tech Explorer!</h2>
-  <p>10 questions. One challenge. How much do you know?</p>
-  <button class="primary" onclick="startQuiz()">START QUIZ</button>
+  <h2 id="welcome">Welcome, Tech Explorer!</h2>
+  <p id="instruction">10 questions. One challenge. How much do you know?</p>
+
+  <h3 id="chooseLanguage">Choose Your Language</h3>
+  <button class="lang active" id="enBtn" onclick="setLanguage('en')">English</button>
+  <button class="lang" id="hiBtn" onclick="setLanguage('hi')">हिन्दी</button>
+  <button class="lang" id="mrBtn" onclick="setLanguage('mr')">मराठी</button>
+
+  <button class="primary" id="startBtn" onclick="startQuiz()">START QUIZ</button>
  </section>
 
  <section class="panel" id="quiz">
@@ -57,60 +69,173 @@ button:disabled{opacity:.65;cursor:default}
  </section>
 
  <section class="panel" id="result">
-  <h2>🏆 QUIZ COMPLETED!</h2>
+  <h2 id="completed">🏆 QUIZ COMPLETED!</h2>
   <h1 id="score"></h1>
   <p id="message"></p>
-  <button class="primary" onclick="restart()">PLAY AGAIN</button>
-  <button onclick="location.href='index.html'">HOME</button>
+  <button class="primary" id="playAgain" onclick="restart()">PLAY AGAIN</button>
+  <button id="homeBtn" onclick="location.href='index.html'">HOME</button>
  </section>
 </main>
 
 <script>
-const questions=[
- ["What is called the brain of a computer?",
- ["Monitor","CPU","Keyboard","Mouse"],1,
- "CPU processes instructions and data."],
+const translations = {
+en:{
+ subtitle:"Test your technology knowledge!",
+ welcome:"Welcome, Tech Explorer!",
+ instruction:"10 questions. One challenge. How much do you know?",
+ choose:"Choose Your Language",
+ start:"START QUIZ",
+ question:"QUESTION",
+ score:"SCORE",
+ next:"NEXT QUESTION →",
+ results:"VIEW RESULTS",
+ correct:"✓ CORRECT! ",
+ incorrect:"✗ INCORRECT. ",
+ completed:"🏆 QUIZ COMPLETED!",
+ again:"PLAY AGAIN",
+ home:"HOME",
+ messages:[
+  "Outstanding! Perfect score!",
+  "Excellent work!",
+  "Good effort! Keep learning!",
+  "Keep exploring technology. Try again!"
+ ],
+ questions:[
+  ["What is called the brain of a computer?",
+   ["Monitor","CPU","Keyboard","Mouse"],"CPU processes instructions and data."],
+  ["Which device is used to type text?",
+   ["Printer","Speaker","Keyboard","Monitor"],"A keyboard is an input device."],
+  ["What does WWW stand for?",
+   ["World Wide Web","World Wide Window","Web World Wide","Wide World Web"],"WWW means World Wide Web."],
+  ["Which of these is an operating system?",
+   ["Google","Windows","HTML","Python"],"Windows is an operating system."],
+  ["What does RAM stand for?",
+   ["Read Access Memory","Random Access Memory","Run Active Memory","Rapid Action Memory"],"RAM stands for Random Access Memory."],
+  ["Which language is commonly used to structure web pages?",
+   ["HTML","Python","C++","Java"],"HTML provides the structure of web pages."],
+  ["Which device produces a hard copy?",
+   ["Scanner","Mouse","Printer","Microphone"],"A printer produces a hard copy."],
+  ["What is phishing?",
+   ["A computer game","An online fraud attempt","A programming language","A search engine"],"Phishing attempts to trick people into sharing sensitive information."],
+  ["Which one is a web browser?",
+   ["Windows","Excel","Chrome","PowerPoint"],"Google Chrome is a web browser."],
+  ["What does AI stand for?",
+   ["Automatic Internet","Artificial Intelligence","Advanced Information","Active Interface"],"AI means Artificial Intelligence."]
+ ]
+},
 
- ["Which device is used to type text?",
- ["Printer","Speaker","Keyboard","Monitor"],2,
- "A keyboard is an input device."],
+hi:{
+ subtitle:"अपने तकनीकी ज्ञान को परखें!",
+ welcome:"स्वागत है, टेक एक्सप्लोरर!",
+ instruction:"10 प्रश्न। एक चुनौती। आप कितना जानते हैं?",
+ choose:"अपनी भाषा चुनें",
+ start:"क्विज़ शुरू करें",
+ question:"प्रश्न",
+ score:"स्कोर",
+ next:"अगला प्रश्न →",
+ results:"परिणाम देखें",
+ correct:"✓ सही जवाब! ",
+ incorrect:"✗ गलत जवाब। ",
+ completed:"🏆 क्विज़ पूरा हुआ!",
+ again:"फिर से खेलें",
+ home:"होम",
+ messages:[
+  "शानदार! पूरे अंक!",
+  "बहुत बढ़िया!",
+  "अच्छी कोशिश! सीखते रहें!",
+  "तकनीक के बारे में सीखते रहें और फिर कोशिश करें!"
+ ],
+ questions:[
+  ["कंप्यूटर का दिमाग किसे कहा जाता है?",
+   ["मॉनिटर","CPU","कीबोर्ड","माउस"],"CPU निर्देशों और डेटा को प्रोसेस करता है।"],
+  ["टेक्स्ट टाइप करने के लिए किस उपकरण का उपयोग होता है?",
+   ["प्रिंटर","स्पीकर","कीबोर्ड","मॉनिटर"],"कीबोर्ड एक इनपुट डिवाइस है।"],
+  ["WWW का पूरा नाम क्या है?",
+   ["वर्ल्ड वाइड वेब","वर्ल्ड वाइड विंडो","वेब वर्ल्ड वाइड","वाइड वर्ल्ड वेब"],"WWW का अर्थ वर्ल्ड वाइड वेब है।"],
+  ["इनमें से कौन-सा ऑपरेटिंग सिस्टम है?",
+   ["Google","Windows","HTML","Python"],"Windows एक ऑपरेटिंग सिस्टम है।"],
+  ["RAM का पूरा नाम क्या है?",
+   ["रीड एक्सेस मेमोरी","रैंडम एक्सेस मेमोरी","रन एक्टिव मेमोरी","रैपिड एक्शन मेमोरी"],"RAM का अर्थ रैंडम एक्सेस मेमोरी है।"],
+  ["वेब पेज की संरचना बनाने के लिए किस भाषा का उपयोग होता है?",
+   ["HTML","Python","C++","Java"],"HTML वेब पेज की संरचना बनाता है।"],
+  ["कौन-सा उपकरण हार्ड कॉपी निकालता है?",
+   ["स्कैनर","माउस","प्रिंटर","माइक्रोफोन"],"प्रिंटर हार्ड कॉपी निकालता है।"],
+  ["फिशिंग क्या है?",
+   ["एक कंप्यूटर गेम","ऑनलाइन धोखाधड़ी का प्रयास","एक प्रोग्रामिंग भाषा","एक सर्च इंजन"],"फिशिंग में लोगों को निजी जानकारी साझा करने के लिए धोखा दिया जाता है।"],
+  ["इनमें से कौन-सा वेब ब्राउज़र है?",
+   ["Windows","Excel","Chrome","PowerPoint"],"Google Chrome एक वेब ब्राउज़र है।"],
+  ["AI का पूरा नाम क्या है?",
+   ["ऑटोमैटिक इंटरनेट","आर्टिफिशियल इंटेलिजेंस","एडवांस्ड इन्फॉर्मेशन","एक्टिव इंटरफेस"],"AI का अर्थ आर्टिफिशियल इंटेलिजेंस है।"]
+ ]
+},
 
- ["What does WWW stand for?",
- ["World Wide Web","World Wide Window","Web World Wide","Wide World Web"],0,
- "WWW means World Wide Web."],
+mr:{
+ subtitle:"तुमचे तंत्रज्ञानविषयक ज्ञान तपासा!",
+ welcome:"स्वागत आहे, टेक एक्सप्लोरर!",
+ instruction:"१० प्रश्न. एक आव्हान. तुम्हाला किती माहिती आहे?",
+ choose:"तुमची भाषा निवडा",
+ start:"क्विझ सुरू करा",
+ question:"प्रश्न",
+ score:"गुण",
+ next:"पुढील प्रश्न →",
+ results:"निकाल पाहा",
+ correct:"✓ बरोबर उत्तर! ",
+ incorrect:"✗ चुकीचे उत्तर. ",
+ completed:"🏆 क्विझ पूर्ण झाली!",
+ again:"पुन्हा खेळा",
+ home:"मुख्यपृष्ठ",
+ messages:[
+  "उत्कृष्ट! पूर्ण गुण!",
+  "खूप छान!",
+  "चांगला प्रयत्न! शिकत राहा!",
+  "तंत्रज्ञान शिकत राहा आणि पुन्हा प्रयत्न करा!"
+ ],
+ questions:[
+  ["संगणकाचा मेंदू कोणाला म्हणतात?",
+   ["मॉनिटर","CPU","कीबोर्ड","माऊस"],"CPU सूचना आणि माहितीवर प्रक्रिया करतो."],
+  ["मजकूर टाइप करण्यासाठी कोणते उपकरण वापरतात?",
+   ["प्रिंटर","स्पीकर","कीबोर्ड","मॉनिटर"],"कीबोर्ड हे इनपुट उपकरण आहे."],
+  ["WWW चे पूर्ण रूप काय आहे?",
+   ["वर्ल्ड वाइड वेब","वर्ल्ड वाइड विंडो","वेब वर्ल्ड वाइड","वाइड वर्ल्ड वेब"],"WWW म्हणजे वर्ल्ड वाइड वेब."],
+  ["यापैकी कोणती ऑपरेटिंग सिस्टीम आहे?",
+   ["Google","Windows","HTML","Python"],"Windows ही ऑपरेटिंग सिस्टीम आहे."],
+  ["RAM चे पूर्ण रूप काय आहे?",
+   ["रीड ॲक्सेस मेमरी","रँडम ॲक्सेस मेमरी","रन ॲक्टिव्ह मेमरी","रॅपिड ॲक्शन मेमरी"],"RAM म्हणजे रँडम ॲक्सेस मेमरी."],
+  ["वेब पेजची रचना तयार करण्यासाठी कोणती भाषा वापरतात?",
+   ["HTML","Python","C++","Java"],"HTML वेब पेजची रचना तयार करते."],
+  ["कोणते उपकरण हार्ड कॉपी तयार करते?",
+   ["स्कॅनर","माऊस","प्रिंटर","मायक्रोफोन"],"प्रिंटर हार्ड कॉपी तयार करतो."],
+  ["फिशिंग म्हणजे काय?",
+   ["एक संगणक खेळ","ऑनलाइन फसवणुकीचा प्रयत्न","एक प्रोग्रामिंग भाषा","एक सर्च इंजिन"],"फिशिंगमध्ये लोकांना वैयक्तिक माहिती देण्यासाठी फसवले जाते."],
+  ["यापैकी कोणता वेब ब्राउझर आहे?",
+   ["Windows","Excel","Chrome","PowerPoint"],"Google Chrome हा वेब ब्राउझर आहे."],
+  ["AI चे पूर्ण रूप काय आहे?",
+   ["ऑटोमॅटिक इंटरनेट","आर्टिफिशियल इंटेलिजन्स","ॲडव्हान्स्ड इन्फॉर्मेशन","ॲक्टिव्ह इंटरफेस"],"AI म्हणजे आर्टिफिशियल इंटेलिजन्स."]
+ ]
+}
+};
 
- ["Which of these is an operating system?",
- ["Google","Windows","HTML","Python"],1,
- "Windows is an operating system."],
-
- ["What does RAM stand for?",
- ["Read Access Memory","Random Access Memory","Run Active Memory","Rapid Action Memory"],1,
- "RAM stands for Random Access Memory."],
-
- ["Which language is commonly used to structure web pages?",
- ["HTML","Python","C++","Java"],0,
- "HTML provides the structure of web pages."],
-
- ["Which device produces a hard copy?",
- ["Scanner","Mouse","Printer","Microphone"],2,
- "A printer produces a hard copy."],
-
- ["What is phishing?",
- ["A computer game","An online fraud attempt","A programming language","A search engine"],1,
- "Phishing attempts to trick people into sharing sensitive information."],
-
- ["Which one is a web browser?",
- ["Windows","Excel","Chrome","PowerPoint"],2,
- "Google Chrome is a web browser."],
-
- ["What does AI stand for?",
- ["Automatic Internet","Artificial Intelligence","Advanced Information","Active Interface"],1,
- "AI means Artificial Intelligence."]
-];
-
+let language="en";
 let current=0;
 let points=0;
 let answered=false;
+
+function setLanguage(lang){
+ language=lang;
+ const t=translations[language];
+
+ document.getElementById("subtitle").innerText=t.subtitle;
+ document.getElementById("welcome").innerText=t.welcome;
+ document.getElementById("instruction").innerText=t.instruction;
+ document.getElementById("chooseLanguage").innerText=t.choose;
+ document.getElementById("startBtn").innerText=t.start;
+
+ ["en","hi","mr"].forEach(code=>{
+  document.getElementById(code+"Btn").classList.toggle("active",code===lang);
+ });
+
+ document.documentElement.lang=lang;
+}
 
 function startQuiz(){
  current=0;
@@ -123,18 +248,22 @@ function startQuiz(){
 
 function showQuestion(){
  answered=false;
- const q=questions[current];
+ const t=translations[language];
+ const q=t.questions[current];
+
  document.getElementById("progress").innerText=
- "QUESTION "+(current+1)+" / "+questions.length+
- " | SCORE: "+points;
+ t.question+" "+(current+1)+" / "+t.questions.length+
+ " | "+t.score+": "+points;
+
  document.getElementById("question").innerText=q[0];
  document.getElementById("feedback").innerText="";
  document.getElementById("next").disabled=true;
  document.getElementById("next").innerText=
- current===questions.length-1?"VIEW RESULTS":"NEXT QUESTION →";
+ current===t.questions.length-1?t.results:t.next;
 
  const area=document.getElementById("answers");
  area.innerHTML="";
+
  q[1].forEach((answer,i)=>{
   const btn=document.createElement("button");
   btn.innerText=String.fromCharCode(65+i)+". "+answer;
@@ -146,40 +275,62 @@ function showQuestion(){
 function checkAnswer(index){
  if(answered)return;
  answered=true;
- const q=questions[current];
+
+ const t=translations[language];
+ const q=t.questions[current];
  const buttons=document.querySelectorAll("#answers button");
+
  buttons.forEach((b,i)=>{
   b.disabled=true;
-  if(i===q[2])b.style.border="2px solid #40e6a0";
+  if(i===1 && current===0 || i===q.correct){
+   b.style.border="2px solid #40e6a0";
+  }
  });
+
+ // Correct answers are stored separately below.
+ const correctAnswers=[1,2,0,1,1,0,2,1,2,1];
+
+ buttons.forEach((b,i)=>{
+  if(i===correctAnswers[current]){
+   b.style.border="2px solid #40e6a0";
+  }
+ });
+
  const feedback=document.getElementById("feedback");
- if(index===q[2]){
+
+ if(index===correctAnswers[current]){
   points++;
-  feedback.innerText="✓ CORRECT! "+q[3];
+  feedback.innerText=t.correct+q[2];
   feedback.style.color="#40e6a0";
  }else{
-  feedback.innerText="✗ INCORRECT. "+q[3];
+  feedback.innerText=t.incorrect+q[2];
   feedback.style.color="#ffc078";
  }
+
  document.getElementById("progress").innerText=
- "QUESTION "+(current+1)+" / "+questions.length+
- " | SCORE: "+points;
+ t.question+" "+(current+1)+" / "+t.questions.length+
+ " | "+t.score+": "+points;
+
  document.getElementById("next").disabled=false;
 }
 
 function nextQuestion(){
  if(!answered)return;
+
  current++;
- if(current===questions.length){
+ const t=translations[language];
+
+ if(current===t.questions.length){
   document.getElementById("quiz").style.display="none";
   document.getElementById("result").style.display="block";
+  document.getElementById("completed").innerText=t.completed;
   document.getElementById("score").innerText=
-  points+" / "+questions.length;
-  document.getElementById("message").innerText=
-  points===10?"Outstanding! Perfect score!":
-  points>=7?"Excellent work!":
-  points>=4?"Good effort! Keep learning!":
-  "Keep exploring technology. Try again!";
+  points+" / "+t.questions.length;
+
+  let messageIndex=points===10?0:points>=7?1:points>=4?2:3;
+  document.getElementById("message").innerText=t.messages[messageIndex];
+  document.getElementById("playAgain").innerText=t.again;
+  document.getElementById("homeBtn").innerText=t.home;
  }else{
   showQuestion();
  }
@@ -189,6 +340,8 @@ function restart(){
  document.getElementById("result").style.display="none";
  startQuiz();
 }
+
+setLanguage("en");
 </script>
 </body>
 </html>
