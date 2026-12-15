@@ -1,0 +1,145 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ITC CLUB | Scan & Experience</title>
+<style>
+*{box-sizing:border-box}
+body{
+ margin:0;
+ font-family:Arial,sans-serif;
+ background:#071426;
+ color:white;
+ text-align:center;
+}
+header{padding:25px 15px}
+.logo{font-size:15px;color:#54d9ff;letter-spacing:4px}
+h1{font-size:42px;margin:15px 0 5px}
+.subtitle{color:#a9c9e2}
+.hero{
+ padding:45px 20px;
+ background:linear-gradient(135deg,#102c51,#075b85);
+}
+.hero h2{font-size:30px}
+.hero p{color:#d0eaff;line-height:1.6}
+.container{
+ max-width:850px;
+ margin:auto;
+ padding:25px 15px;
+}
+.grid{
+ display:grid;
+ grid-template-columns:repeat(2,1fr);
+ gap:15px;
+}
+.card{
+ background:#112943;
+ padding:25px 12px;
+ border:1px solid #244b70;
+ border-radius:15px;
+ color:white;
+ cursor:pointer;
+}
+.card:hover{background:#17446b}
+.card .emoji{font-size:35px}
+.card h3{margin-bottom:5px}
+.card p{font-size:13px;color:#b8d3e9}
+button{
+ background:#19bce8;
+ color:#041629;
+ border:0;
+ padding:12px 20px;
+ border-radius:9px;
+ font-weight:bold;
+ cursor:pointer;
+}
+#game{
+ display:none;
+ margin-top:20px;
+ padding:22px;
+ background:#102943;
+ border-radius:15px;
+}
+footer{padding:25px;color:#8ba8c3;font-size:13px}
+@media(max-width:450px){
+ h1{font-size:34px}
+ .grid{gap:10px}
+ .card{padding:18px 8px}
+}
+</style>
+</head>
+<body>
+
+<header>
+ <div class="logo">✦ ITC CLUB ✦</div>
+ <h1>TECHVERSE</h1>
+ <p class="subtitle">Your Digital Adventure Starts Here</p>
+</header>
+
+<section class="hero">
+ <h2>SCAN. PLAY. LEARN.</h2>
+ <p>Welcome to a world of technology, puzzles,
+ creativity and innovation.</p>
+ <button onclick="showGame('brain')">START EXPLORING</button>
+</section>
+
+<main class="container">
+ <h2>Choose Your Experience</h2>
+ <div class="grid">
+  <div class="card" onclick="showGame('brain')">
+   <div class="emoji">🧠</div>
+   <h3>Brain Games</h3>
+   <p>Challenge your mind</p>
+  </div>
+  <div class="card" onclick="showGame('quiz')">
+   <div class="emoji">💻</div>
+   <h3>IT Quiz</h3>
+   <p>Test your tech knowledge</p>
+  </div>
+  <div class="card" onclick="showGame('cyber')">
+   <div class="emoji">🛡️</div>
+   <h3>Cyber Quest</h3>
+   <p>Become a cyber detective</p>
+  </div>
+  <div class="card" onclick="showGame('coding')">
+   <div class="emoji">👨‍💻</div>
+   <h3>Coding Zone</h3>
+   <p>Explore the coding world</p>
+  </div>
+ </div>
+
+ <section id="game">
+  <h2 id="gameTitle">Welcome!</h2>
+  <p id="gameText">Choose an experience above.</p>
+  <button onclick="closeGame()">BACK TO HOME</button>
+ </section>
+</main>
+
+<footer>
+ Made with creativity by ITC CLUB
+ <br>Sharada International School, Latur
+ <br>Explore • Innovate • Create
+</footer>
+
+<script>
+function showGame(type){
+ const data={
+  brain:["Brain Games","Get ready to challenge your brain! Real puzzles are coming soon."],
+  quiz:["IT Quiz","Test your knowledge of computers and technology! Quiz coming soon."],
+  cyber:["Cyber Quest","Learn how to stay safe in the digital world!"],
+  coding:["Coding Zone","Discover HTML, CSS, Python and more!"]
+ };
+ document.getElementById("game").style.display="block";
+ document.getElementById("gameTitle").innerText=data[type][0];
+ document.getElementById("gameText").innerText=data[type][1];
+ document.getElementById("game").scrollIntoView({behavior:"smooth"});
+}
+function closeGame(){
+ document.getElementById("game").style.display="none";
+}
+</script>
+
+</body>
+</html>
