@@ -8,38 +8,20 @@
 <style>
 *{box-sizing:border-box}
 body{
- margin:0;
- padding:20px;
- background:#071426;
- color:white;
- font-family:Arial,sans-serif;
- text-align:center;
+ margin:0;padding:20px;background:#071426;color:white;
+ font-family:Arial,sans-serif;text-align:center;
 }
 .container{
- max-width:700px;
- margin:25px auto;
- padding:25px;
- background:#112943;
- border:1px solid #285077;
- border-radius:18px;
+ max-width:700px;margin:25px auto;padding:25px;
+ background:#112943;border:1px solid #285077;border-radius:18px;
 }
 h1{color:#55d6ff}
 p{color:#b8cee3;line-height:1.6}
-.question{
- font-size:21px;
- margin:25px 0;
-}
+.question{font-size:21px;margin:25px 0}
 button{
- display:block;
- width:100%;
- padding:14px;
- margin:10px 0;
- border:1px solid #39719e;
- border-radius:10px;
- background:#183c60;
- color:white;
- font-size:16px;
- cursor:pointer;
+ display:block;width:100%;padding:14px;margin:10px 0;
+ border:1px solid #39719e;border-radius:10px;
+ background:#183c60;color:white;font-size:16px;cursor:pointer;
 }
 button:hover{background:#245b89}
 button:disabled{cursor:default;opacity:.8}
@@ -53,111 +35,147 @@ a{color:#55d6ff;text-decoration:none}
 <body>
 
 <div class="container">
- <h1>👨‍💻 CODING LAB</h1>
- <p>Think. Code. Create.</p>
+<h1>👨‍💻 CODING LAB</h1>
+<p id="tagline">Think. Code. Create.</p>
 
- <div id="game">
-  <p id="progress"></p>
-  <div class="question" id="question"></div>
-  <div id="answers"></div>
-  <div id="feedback"></div>
-  <button id="next" onclick="nextQuestion()" hidden>
-   NEXT CHALLENGE →
-  </button>
- </div>
+<div id="language">
+<h2 id="chooseTitle">Choose Your Language</h2>
+<button onclick="startGame('en')">🇬🇧 English</button>
+<button onclick="startGame('hi')">🇮🇳 हिन्दी</button>
+<button onclick="startGame('mr')">🇮🇳 मराठी</button>
+</div>
 
- <div id="result" hidden>
-  <h2>LAB COMPLETED!</h2>
-  <h1 id="score"></h1>
-  <p id="message"></p>
-  <button id="restart" onclick="restartGame()">TRY AGAIN</button>
- </div>
+<div id="game" hidden>
+<p id="progress"></p>
+<div class="question" id="question"></div>
+<div id="answers"></div>
+<div id="feedback"></div>
+<button id="next" onclick="nextQuestion()" hidden></button>
+</div>
 
- <p class="small">ITC CLUB | Sharada International School, Latur</p>
- <p><a href="index.html">← Back to TECHVERSE</a></p>
+<div id="result" hidden>
+<h2 id="resultTitle"></h2>
+<h1 id="score"></h1>
+<p id="message"></p>
+<button id="restart" onclick="restartGame()"></button>
+</div>
+
+<p class="small">ITC CLUB | Sharada International School, Latur</p>
+<p><a href="index.html" id="homeLink">← Back to TECHVERSE</a></p>
 </div>
 
 <script>
-const questions=[
-{
- q:"What does HTML stand for?",
- a:["Hyper Text Markup Language","High Text Machine Language","Home Tool Markup Language"],
- c:0,
- e:"HTML stands for HyperText Markup Language. It structures web pages."
+const data={
+en:{
+tag:"Think. Code. Create.",
+choose:"Choose Your Language",
+progress:"CHALLENGE",
+next:"NEXT CHALLENGE →",
+correct:"✅ CORRECT! ",
+wrong:"❌ NOT QUITE. ",
+completed:"LAB COMPLETED!",
+perfect:"Amazing! You are a Coding Champion!",
+great:"Great work! Keep learning to code!",
+tryAgain:"Good effort! Practise and try again!",
+restart:"TRY AGAIN",
+home:"← Back to TECHVERSE",
+questions:[
+["What does HTML stand for?",["Hyper Text Markup Language","High Text Machine Language","Home Tool Markup Language"],0,"HTML stands for HyperText Markup Language. It structures web pages."],
+["Which HTML tag creates a paragraph?",["<h1>","<p>","<img>"],1,"The <p> tag is used to create a paragraph."],
+["Which tag is used for the largest heading?",["<h1>","<h6>","<head>"],0,"HTML headings range from <h1> (largest) to <h6> (smallest)."],
+["Which language is mainly used to style a web page?",["Python","CSS","SQL"],1,"CSS controls colours, fonts, spacing and layout."],
+["Which CSS property changes text colour?",["font-size","background","color"],2,"The color property changes the colour of text."],
+["Which HTML tag inserts an image?",["<picture>","<img>","<image>"],1,"The <img> tag displays an image on a web page."],
+["Which language adds interactivity to web pages?",["JavaScript","HTML","CSS"],0,"JavaScript can respond to clicks and update page content."],
+["Which symbol is commonly used to end a JavaScript statement?",["#",";","@"],1,"A semicolon is commonly used to end JavaScript statements."],
+["Which command displays a message in the browser console?",["console.log()","print.page()","show.text()"],0,"console.log() displays information in the browser developer console."],
+["What does CSS stand for?",["Computer Style System","Cascading Style Sheets","Creative Software Setup"],1,"CSS stands for Cascading Style Sheets."]
+]
 },
-{
- q:"Which HTML tag creates a paragraph?",
- a:["<h1>","<p>","<img>"],
- c:1,
- e:"The <p> tag is used to create a paragraph."
+hi:{
+tag:"सोचें। कोड करें। बनाएँ।",
+choose:"अपनी भाषा चुनें",
+progress:"चुनौती",
+next:"अगली चुनौती →",
+correct:"✅ सही जवाब! ",
+wrong:"❌ सही जवाब नहीं। ",
+completed:"लैब पूरी हुई!",
+perfect:"शानदार! आप कोडिंग चैंपियन हैं!",
+great:"बहुत अच्छा! कोडिंग सीखते रहें!",
+tryAgain:"अच्छी कोशिश! अभ्यास करें और फिर से खेलें!",
+restart:"फिर से खेलें",
+home:"← TECHVERSE पर वापस जाएँ",
+questions:[
+["HTML का पूरा नाम क्या है?",["Hyper Text Markup Language","High Text Machine Language","Home Tool Markup Language"],0,"HTML का पूरा नाम HyperText Markup Language है। यह वेब पेज की संरचना बनाता है।"],
+["HTML में पैराग्राफ बनाने के लिए कौन-सा टैग है?",["<h1>","<p>","<img>"],1,"<p> टैग का उपयोग पैराग्राफ बनाने के लिए होता है।"],
+["सबसे बड़ी हेडिंग के लिए कौन-सा टैग है?",["<h1>","<h6>","<head>"],0,"HTML में <h1> सबसे बड़ी और <h6> सबसे छोटी हेडिंग होती है।"],
+["वेब पेज को स्टाइल करने के लिए मुख्य रूप से कौन-सी भाषा उपयोग होती है?",["Python","CSS","SQL"],1,"CSS रंग, फॉन्ट, दूरी और लेआउट नियंत्रित करता है।"],
+["कौन-सी CSS प्रॉपर्टी टेक्स्ट का रंग बदलती है?",["font-size","background","color"],2,"color प्रॉपर्टी टेक्स्ट का रंग बदलती है।"],
+["वेब पेज में इमेज जोड़ने के लिए कौन-सा HTML टैग है?",["<picture>","<img>","<image>"],1,"<img> टैग वेब पेज पर इमेज दिखाता है।"],
+["वेब पेज में इंटरैक्टिविटी जोड़ने के लिए कौन-सी भाषा है?",["JavaScript","HTML","CSS"],0,"JavaScript क्लिक का जवाब दे सकता है और पेज की सामग्री बदल सकता है।"],
+["JavaScript स्टेटमेंट के अंत में आमतौर पर कौन-सा चिन्ह लगाया जाता है?",["#",";","@"],1,"सेमीकोलन का उपयोग आमतौर पर JavaScript स्टेटमेंट के अंत में होता है।"],
+["ब्राउज़र कंसोल में संदेश दिखाने के लिए कौन-सा कमांड है?",["console.log()","print.page()","show.text()"],0,"console.log() ब्राउज़र डेवलपर कंसोल में जानकारी दिखाता है।"],
+["CSS का पूरा नाम क्या है?",["Computer Style System","Cascading Style Sheets","Creative Software Setup"],1,"CSS का पूरा नाम Cascading Style Sheets है।"]
+]
 },
-{
- q:"Which tag is used for the largest heading?",
- a:["<h1>","<h6>","<head>"],
- c:0,
- e:"HTML headings range from <h1> (largest) to <h6> (smallest)."
-},
-{
- q:"Which language is mainly used to style a web page?",
- a:["Python","CSS","SQL"],
- c:1,
- e:"CSS controls colours, fonts, spacing and layout."
-},
-{
- q:"Which CSS property changes text colour?",
- a:["font-size","background","color"],
- c:2,
- e:"The color property changes the colour of text."
-},
-{
- q:"Which HTML tag inserts an image?",
- a:["<picture>","<img>","<image>"],
- c:1,
- e:"The <img> tag displays an image on a web page."
-},
-{
- q:"Which language adds interactivity to web pages?",
- a:["JavaScript","HTML","CSS"],
- c:0,
- e:"JavaScript can respond to clicks and update page content."
-},
-{
- q:"Which symbol is commonly used to end a JavaScript statement?",
- a:["#",";","@"],
- c:1,
- e:"A semicolon is commonly used to end JavaScript statements."
-},
-{
- q:"Which command displays a message in the browser console?",
- a:["console.log()","print.page()","show.text()"],
- c:0,
- e:"console.log() displays information in the browser developer console."
-},
-{
- q:"What does CSS stand for?",
- a:["Computer Style System","Cascading Style Sheets","Creative Software Setup"],
- c:1,
- e:"CSS stands for Cascading Style Sheets."
+mr:{
+tag:"विचार करा. कोड करा. तयार करा.",
+choose:"तुमची भाषा निवडा",
+progress:"आव्हान",
+next:"पुढील आव्हान →",
+correct:"✅ बरोबर उत्तर! ",
+wrong:"❌ योग्य उत्तर नाही. ",
+completed:"लॅब पूर्ण झाली!",
+perfect:"उत्तम! तुम्ही कोडिंग चॅम्पियन आहात!",
+great:"छान काम! कोडिंग शिकत राहा!",
+tryAgain:"चांगला प्रयत्न! सराव करा आणि पुन्हा खेळा!",
+restart:"पुन्हा प्रयत्न करा",
+home:"← TECHVERSE वर परत जा",
+questions:[
+["HTML चे पूर्ण नाव काय आहे?",["Hyper Text Markup Language","High Text Machine Language","Home Tool Markup Language"],0,"HTML चे पूर्ण नाव HyperText Markup Language आहे. ते वेब पेजची रचना तयार करते."],
+["HTML मध्ये परिच्छेद तयार करण्यासाठी कोणता टॅग वापरतात?",["<h1>","<p>","<img>"],1,"<p> टॅगचा वापर परिच्छेद तयार करण्यासाठी होतो."],
+["सर्वात मोठ्या शीर्षकासाठी कोणता टॅग वापरतात?",["<h1>","<h6>","<head>"],0,"HTML मध्ये <h1> सर्वात मोठे आणि <h6> सर्वात लहान शीर्षक असते."],
+["वेब पेजला स्टाइल देण्यासाठी मुख्यतः कोणती भाषा वापरतात?",["Python","CSS","SQL"],1,"CSS रंग, फॉन्ट, अंतर आणि मांडणी नियंत्रित करते."],
+["कोणती CSS प्रॉपर्टी मजकुराचा रंग बदलते?",["font-size","background","color"],2,"color प्रॉपर्टी मजकुराचा रंग बदलते."],
+["वेब पेजवर चित्र टाकण्यासाठी कोणता HTML टॅग वापरतात?",["<picture>","<img>","<image>"],1,"<img> टॅग वेब पेजवर चित्र दाखवतो."],
+["वेब पेजमध्ये इंटरॅक्टिव्हिटी आणण्यासाठी कोणती भाषा वापरतात?",["JavaScript","HTML","CSS"],0,"JavaScript क्लिकला प्रतिसाद देऊ शकते आणि पेजवरील मजकूर बदलू शकते."],
+["JavaScript स्टेटमेंटच्या शेवटी सामान्यतः कोणते चिन्ह वापरतात?",["#",";","@"],1,"सेमीकोलनचा वापर सामान्यतः JavaScript स्टेटमेंटच्या शेवटी होतो."],
+["ब्राउझर कन्सोलमध्ये संदेश दाखवण्यासाठी कोणती कमांड वापरतात?",["console.log()","print.page()","show.text()"],0,"console.log() ब्राउझर डेव्हलपर कन्सोलमध्ये माहिती दाखवते."],
+["CSS चे पूर्ण नाव काय आहे?",["Computer Style System","Cascading Style Sheets","Creative Software Setup"],1,"CSS चे पूर्ण नाव Cascading Style Sheets आहे."]
+]
 }
-];
+};
 
 let current=0;
 let points=0;
 let answered=false;
+let lang="en";
+
+function startGame(language){
+ lang=language;
+ document.getElementById("language").hidden=true;
+ document.getElementById("game").hidden=false;
+ document.getElementById("tagline").textContent=data[lang].tag;
+ document.getElementById("next").textContent=data[lang].next;
+ document.getElementById("homeLink").textContent=data[lang].home;
+ loadQuestion();
+}
 
 function loadQuestion(){
  answered=false;
+ const t=data[lang];
  document.getElementById("feedback").textContent="";
  document.getElementById("next").hidden=true;
  document.getElementById("progress").textContent=
- "CHALLENGE "+(current+1)+" / "+questions.length;
+ t.progress+" "+(current+1)+" / "+t.questions.length;
 
- const q=questions[current];
- document.getElementById("question").textContent=q.q;
+ const q=t.questions[current];
+ document.getElementById("question").textContent=q[0];
+
  const area=document.getElementById("answers");
  area.innerHTML="";
 
- q.a.forEach((answer,index)=>{
+ q[1].forEach((answer,index)=>{
   const btn=document.createElement("button");
   btn.textContent=answer;
   btn.onclick=()=>checkAnswer(index,btn);
@@ -169,22 +187,22 @@ function checkAnswer(index,button){
  if(answered)return;
  answered=true;
 
- const q=questions[current];
+ const q=data[lang].questions[current];
  const buttons=document.querySelectorAll("#answers button");
 
  buttons.forEach((b,i)=>{
   b.disabled=true;
-  if(i===q.c)b.style.border="2px solid #53dfaa";
+  if(i===q[2])b.style.border="2px solid #53dfaa";
  });
 
- if(index===q.c){
+ if(index===q[2]){
   points++;
   document.getElementById("feedback").textContent=
-  "✅ CORRECT! "+q.e;
+  data[lang].correct+q[3];
  }else{
   button.style.border="2px solid #ff7777";
   document.getElementById("feedback").textContent=
-  "❌ NOT QUITE. "+q.e;
+  data[lang].wrong+q[3];
  }
 
  document.getElementById("next").hidden=false;
@@ -192,29 +210,39 @@ function checkAnswer(index,button){
 
 function nextQuestion(){
  current++;
- if(current<questions.length){
+ if(current<data[lang].questions.length){
   loadQuestion();
  }else{
-  document.getElementById("game").hidden=true;
-  document.getElementById("result").hidden=false;
-  document.getElementById("score").textContent=
-  points+" / "+questions.length;
-  document.getElementById("message").textContent=
-  points===10?"Amazing! You are a Coding Champion!":
-  points>=7?"Great work! Keep learning to code!":
-  "Good effort! Practise and try again!";
+  showResult();
  }
+}
+
+function showResult(){
+ const t=data[lang];
+ document.getElementById("game").hidden=true;
+ document.getElementById("result").hidden=false;
+ document.getElementById("resultTitle").textContent=t.completed;
+ document.getElementById("score").textContent=
+ points+" / "+t.questions.length;
+
+ document.getElementById("message").textContent=
+ points===10?t.perfect:
+ points>=7?t.great:t.tryAgain;
+
+ document.getElementById("restart").textContent=t.restart;
 }
 
 function restartGame(){
  current=0;
  points=0;
  document.getElementById("result").hidden=true;
- document.getElementById("game").hidden=false;
- loadQuestion();
+ document.getElementById("language").hidden=false;
+ document.getElementById("tagline").textContent=
+ "Think. Code. Create.";
+ document.getElementById("chooseTitle").textContent=
+ "Choose Your Language";
 }
 
-loadQuestion();
 </script>
 </body>
 </html>
