@@ -8,43 +8,26 @@
 <style>
 *{box-sizing:border-box}
 body{
- margin:0;
- background:#071426;
- color:white;
- font-family:Arial,sans-serif;
- text-align:center;
- padding:20px;
+ margin:0;background:#071426;color:white;
+ font-family:Arial,sans-serif;text-align:center;padding:20px;
 }
 .container{
- max-width:650px;
- margin:25px auto;
- background:#112943;
- border:1px solid #285077;
- border-radius:18px;
- padding:25px;
+ max-width:650px;margin:25px auto;background:#112943;
+ border:1px solid #285077;border-radius:18px;padding:25px;
 }
 h1{color:#55d6ff}
 p{color:#c5d6e8;line-height:1.6}
-.question{
- font-size:21px;
- margin:25px 0;
-}
+.question{font-size:21px;margin:25px 0}
 button{
- display:block;
- width:100%;
- padding:14px;
- margin:10px 0;
- border:1px solid #39719e;
- border-radius:10px;
- background:#183c60;
- color:white;
- font-size:16px;
- cursor:pointer;
+ display:block;width:100%;padding:14px;margin:10px 0;
+ border:1px solid #39719e;border-radius:10px;
+ background:#183c60;color:white;font-size:16px;cursor:pointer;
 }
 button:hover{background:#245b89}
 button:disabled{cursor:default;opacity:.8}
-#feedback{font-weight:bold;margin:20px 0}
+#feedback{font-weight:bold;margin:20px 0;line-height:1.6}
 #next,#restart{background:#087d78}
+.lang{background:#183c60;border-color:#55d6ff}
 .small{color:#8fb2d0;font-size:13px}
 a{color:#55d6ff;text-decoration:none}
 </style>
@@ -52,112 +35,146 @@ a{color:#55d6ff;text-decoration:none}
 <body>
 
 <div class="container">
- <h1>🛡️ CYBER QUEST</h1>
- <p>Become a Cyber Detective!</p>
+<h1>🛡️ CYBER QUEST</h1>
+<p id="tagline">Become a Cyber Detective!</p>
 
- <div id="game">
-  <p id="progress"></p>
-  <div class="question" id="question"></div>
-  <div id="answers"></div>
-  <div id="feedback"></div>
-  <button id="next" onclick="nextQuestion()" hidden>
-   NEXT CHALLENGE →
-  </button>
- </div>
+<div id="language">
+<h2 id="chooseTitle">Choose Your Language</h2>
+<button class="lang" onclick="startGame('en')">🇬🇧 English</button>
+<button class="lang" onclick="startGame('hi')">🇮🇳 हिन्दी</button>
+<button class="lang" onclick="startGame('mr')">🇮🇳 मराठी</button>
+</div>
 
- <div id="result" hidden>
-  <h2>QUEST COMPLETED!</h2>
-  <h1 id="score"></h1>
-  <p id="message"></p>
-  <button id="restart" onclick="restartGame()">PLAY AGAIN</button>
- </div>
+<div id="game" hidden>
+<p id="progress"></p>
+<div class="question" id="question"></div>
+<div id="answers"></div>
+<div id="feedback"></div>
+<button id="next" onclick="nextQuestion()" hidden>NEXT CHALLENGE →</button>
+</div>
 
- <p class="small">ITC CLUB | Sharada International School, Latur</p>
- <p><a href="index.html">← Back to TECHVERSE</a></p>
+<div id="result" hidden>
+<h2 id="resultTitle"></h2>
+<h1 id="score"></h1>
+<p id="message"></p>
+<button id="restart" onclick="restartGame()"></button>
+</div>
+
+<p class="small">ITC CLUB | Sharada International School, Latur</p>
+<p><a href="index.html" id="homeLink">← Back to TECHVERSE</a></p>
 </div>
 
 <script>
-const questions = [
-{
- q:"You receive a message saying you won a free phone. It asks for your password. What should you do?",
- a:["Share your password","Ignore and report it","Forward it to everyone"],
- c:1,
- e:"Never share passwords. Unexpected prize messages can be scams."
+const data = {
+en:{
+tag:"Become a Cyber Detective!",
+choose:"Choose Your Language",
+progress:"CHALLENGE",
+next:"NEXT CHALLENGE →",
+correct:"✅ CORRECT! ",
+wrong:"❌ NOT QUITE. ",
+completed:"QUEST COMPLETED!",
+perfect:"Perfect! You are a Cyber Champion!",
+great:"Great work! You are becoming a Cyber Detective!",
+tryAgain:"Good effort! Learn the safety tips and try again!",
+restart:"PLAY AGAIN",
+home:"← Back to TECHVERSE",
+questions:[
+["You receive a message saying you won a free phone. It asks for your password. What should you do?",["Share your password","Ignore and report it","Forward it to everyone"],1,"Never share passwords. Unexpected prize messages can be scams."],
+["Which password is the strongest?",["123456","password","A long, unique password"],2,"Long, unique passwords are harder to guess."],
+["A stranger asks for your home address in an online game. What should you do?",["Share it","Do not share and tell a trusted adult","Ask for their address first"],1,"Keep personal information private online."],
+["What does HTTPS in a website address indicate?",["The connection is encrypted","The website is always genuine","The website is free"],0,"HTTPS protects information in transit, but does not guarantee a website is trustworthy."],
+["You receive an unexpected attachment from an unknown sender. What is safest?",["Open it immediately","Download it","Do not open it; report or delete it"],2,"Unexpected attachments may contain harmful files."],
+["Someone online threatens to share your private information. What should you do?",["Stay silent","Save evidence and tell a trusted adult","Send them more information"],1,"Seek help from a trusted adult and use the platform's reporting tools."],
+["What is phishing?",["A computer game","A trick to steal personal information","A type of keyboard"],1,"Phishing uses deceptive messages or websites to steal information."],
+["You are using a public computer. What should you do after using your account?",["Log out completely","Leave it open","Save your password"],0,"Always sign out and avoid saving passwords on shared computers."],
+["A website asks for your OTP over chat. What should you do?",["Share it quickly","Never share it","Post it publicly"],1,"Never share OTPs. They are meant only for your own secure verification."],
+["What should you do if you see cyberbullying?",["Join in","Share it further","Save evidence, report it and seek help"],2,"Do not participate. Report the behaviour and seek support."]
+]
 },
-{
- q:"Which password is the strongest?",
- a:["123456","password","A long, unique password"],
- c:2,
- e:"Long, unique passwords are harder to guess."
+hi:{
+tag:"साइबर जासूस बनें!",
+choose:"अपनी भाषा चुनें",
+progress:"चुनौती",
+next:"अगली चुनौती →",
+correct:"✅ सही जवाब! ",
+wrong:"❌ सही जवाब नहीं। ",
+completed:"क्वेस्ट पूरी हुई!",
+perfect:"शानदार! आप साइबर चैंपियन हैं!",
+great:"बहुत अच्छा! आप एक अच्छे साइबर जासूस बन रहे हैं!",
+tryAgain:"अच्छी कोशिश! सुरक्षा के सुझाव सीखें और फिर खेलें!",
+restart:"फिर से खेलें",
+home:"← TECHVERSE पर वापस जाएँ",
+questions:[
+["आपको संदेश मिलता है कि आपने मुफ्त फोन जीता है। उसमें पासवर्ड माँगा गया है। आप क्या करेंगे?",["अपना पासवर्ड बताएँ","संदेश को अनदेखा करके रिपोर्ट करें","सभी को भेज दें"],1,"अपना पासवर्ड कभी साझा न करें। ऐसे इनाम वाले संदेश धोखाधड़ी हो सकते हैं।"],
+["सबसे मजबूत पासवर्ड कौन-सा है?",["123456","password","लंबा और अलग पासवर्ड"],2,"लंबे और अलग पासवर्ड का अनुमान लगाना कठिन होता है।"],
+["ऑनलाइन गेम में कोई अजनबी आपका घर का पता पूछता है। आप क्या करेंगे?",["पता बता देंगे","पता नहीं बताएँगे और किसी भरोसेमंद बड़े को बताएँगे","पहले उसका पता पूछेंगे"],1,"ऑनलाइन अपनी निजी जानकारी सुरक्षित रखें।"],
+["वेबसाइट के पते में HTTPS का क्या अर्थ है?",["कनेक्शन एन्क्रिप्टेड है","वेबसाइट हमेशा असली है","वेबसाइट मुफ्त है"],0,"HTTPS जानकारी को भेजते समय सुरक्षित रखता है, लेकिन वेबसाइट के भरोसेमंद होने की गारंटी नहीं देता।"],
+["किसी अनजान व्यक्ति से अचानक फाइल आती है। सबसे सुरक्षित कदम क्या है?",["तुरंत खोलें","डाउनलोड करें","न खोलें और रिपोर्ट या डिलीट करें"],2,"अनजान फाइलों में हानिकारक सामग्री हो सकती है।"],
+["कोई ऑनलाइन व्यक्ति आपकी निजी जानकारी साझा करने की धमकी देता है। आप क्या करेंगे?",["चुप रहेंगे","सबूत सुरक्षित रखकर किसी भरोसेमंद बड़े को बताएँगे","उसे और जानकारी देंगे"],1,"किसी भरोसेमंद बड़े से मदद लें और प्लेटफॉर्म पर रिपोर्ट करें।"],
+["फिशिंग (Phishing) क्या है?",["एक कंप्यूटर गेम","निजी जानकारी चुराने की चाल","कीबोर्ड का प्रकार"],1,"फिशिंग में नकली संदेशों या वेबसाइटों से जानकारी चुराने की कोशिश होती है।"],
+["आप सार्वजनिक कंप्यूटर पर अपना अकाउंट इस्तेमाल करते हैं। बाद में क्या करना चाहिए?",["पूरी तरह लॉग आउट करें","अकाउंट खुला छोड़ दें","पासवर्ड सेव करें"],0,"साझा कंप्यूटर पर हमेशा लॉग आउट करें और पासवर्ड सेव न करें।"],
+["कोई वेबसाइट चैट में आपका OTP माँगती है। आप क्या करेंगे?",["जल्दी से बता देंगे","कभी साझा नहीं करेंगे","सार्वजनिक रूप से पोस्ट करेंगे"],1,"OTP कभी साझा न करें। इसका उपयोग केवल आपकी सुरक्षित पहचान के लिए होता है।"],
+["यदि आप साइबर बुलिंग देखते हैं तो क्या करेंगे?",["उसमें शामिल होंगे","उसे आगे भेजेंगे","सबूत सुरक्षित रखकर रिपोर्ट करेंगे और मदद लेंगे"],2,"साइबर बुलिंग में शामिल न हों। इसकी रिपोर्ट करें और मदद लें।"]
+]
 },
-{
- q:"A stranger asks for your home address in an online game. What should you do?",
- a:["Share it","Do not share and tell a trusted adult","Ask for their address first"],
- c:1,
- e:"Keep personal information private online."
-},
-{
- q:"What does HTTPS in a website address indicate?",
- a:["The connection is encrypted","The website is always genuine","The website is free"],
- c:0,
- e:"HTTPS protects information in transit, but does not guarantee a website is trustworthy."
-},
-{
- q:"You receive an unexpected attachment from an unknown sender. What is safest?",
- a:["Open it immediately","Download it","Do not open it; report or delete it"],
- c:2,
- e:"Unexpected attachments may contain harmful files."
-},
-{
- q:"Someone online threatens to share your private information. What should you do?",
- a:["Stay silent","Save evidence and tell a trusted adult","Send them more information"],
- c:1,
- e:"Seek help from a trusted adult and use the platform's reporting tools."
-},
-{
- q:"What is phishing?",
- a:["A computer game","A trick to steal personal information","A type of keyboard"],
- c:1,
- e:"Phishing uses deceptive messages or websites to steal information."
-},
-{
- q:"You are using a public computer. What should you do after using your account?",
- a:["Log out completely","Leave it open","Save your password"],
- c:0,
- e:"Always sign out and avoid saving passwords on shared computers."
-},
-{
- q:"A website asks for your OTP over chat. What should you do?",
- a:["Share it quickly","Never share it","Post it publicly"],
- c:1,
- e:"Never share OTPs. They are meant only for your own secure verification."
-},
-{
- q:"What should you do if you see cyberbullying?",
- a:["Join in","Share it further","Save evidence, report it and seek help"],
- c:2,
- e:"Do not participate. Report the behaviour and seek support."
+mr:{
+tag:"सायबर गुप्तहेर बना!",
+choose:"तुमची भाषा निवडा",
+progress:"आव्हान",
+next:"पुढील आव्हान →",
+correct:"✅ बरोबर उत्तर! ",
+wrong:"❌ योग्य उत्तर नाही. ",
+completed:"क्वेस्ट पूर्ण झाली!",
+perfect:"उत्तम! तुम्ही सायबर चॅम्पियन आहात!",
+great:"छान काम! तुम्ही उत्तम सायबर गुप्तहेर बनत आहात!",
+tryAgain:"चांगला प्रयत्न! सुरक्षिततेच्या सूचना शिका आणि पुन्हा खेळा!",
+restart:"पुन्हा खेळा",
+home:"← TECHVERSE वर परत जा",
+questions:[
+["तुम्हाला मोफत फोन जिंकल्याचा संदेश येतो आणि त्यात पासवर्ड विचारला जातो. तुम्ही काय कराल?",["तुमचा पासवर्ड द्याल","संदेश दुर्लक्षित करून रिपोर्ट कराल","सर्वांना पाठवाल"],1,"तुमचा पासवर्ड कधीही शेअर करू नका. असे बक्षिसाचे संदेश फसवे असू शकतात."],
+["सर्वात मजबूत पासवर्ड कोणता?",["123456","password","लांब आणि वेगळा पासवर्ड"],2,"लांब आणि वेगळ्या पासवर्डचा अंदाज लावणे कठीण असते."],
+["ऑनलाइन गेममध्ये अनोळखी व्यक्ती तुमचा घरचा पत्ता विचारते. तुम्ही काय कराल?",["पत्ता सांगाल","पत्ता सांगणार नाही आणि विश्वासू मोठ्या व्यक्तीला सांगाल","आधी त्याचा पत्ता विचाराल"],1,"ऑनलाइन वैयक्तिक माहिती गोपनीय ठेवा."],
+["वेबसाइटच्या पत्त्यातील HTTPS काय दर्शवते?",["कनेक्शन एन्क्रिप्ट केलेले आहे","वेबसाइट नेहमी खरी असते","वेबसाइट मोफत आहे"],0,"HTTPS माहिती पाठवताना सुरक्षित ठेवते; पण वेबसाइट विश्वासार्ह असल्याची हमी देत नाही."],
+["अनोळखी व्यक्तीकडून अचानक फाइल येते. सर्वात सुरक्षित कृती कोणती?",["लगेच उघडणे","डाउनलोड करणे","उघडू नये; रिपोर्ट किंवा डिलीट करावे"],2,"अनोळखी फाइलमध्ये हानिकारक गोष्टी असू शकतात."],
+["ऑनलाइन कोणीतरी तुमची खासगी माहिती शेअर करण्याची धमकी देते. तुम्ही काय कराल?",["गप्प राहाल","पुरावा जतन करून विश्वासू मोठ्या व्यक्तीला सांगाल","त्यांना आणखी माहिती द्याल"],1,"विश्वासू मोठ्या व्यक्तीची मदत घ्या आणि प्लॅटफॉर्मवर रिपोर्ट करा."],
+["फिशिंग (Phishing) म्हणजे काय?",["एक संगणक गेम","वैयक्तिक माहिती चोरण्याची युक्ती","कीबोर्डचा प्रकार"],1,"फिशिंगमध्ये खोटे संदेश किंवा वेबसाइट वापरून माहिती चोरण्याचा प्रयत्न होतो."],
+["तुम्ही सार्वजनिक संगणकावर खाते वापरता. वापर झाल्यानंतर काय करावे?",["पूर्णपणे लॉग आउट करावे","खाते उघडे ठेवावे","पासवर्ड सेव्ह करावा"],0,"सामायिक संगणकावर नेहमी लॉग आउट करा आणि पासवर्ड सेव्ह करू नका."],
+["एखादी वेबसाइट चॅटमध्ये तुमचा OTP मागते. तुम्ही काय कराल?",["लगेच सांगाल","कधीही शेअर करणार नाही","सार्वजनिकपणे पोस्ट कराल"],1,"OTP कधीही शेअर करू नका. तो फक्त तुमच्या सुरक्षित पडताळणीसाठी असतो."],
+["सायबर बुलिंग दिसल्यास तुम्ही काय कराल?",["त्यात सहभागी व्हाल","ते पुढे पाठवाल","पुरावा जतन करून रिपोर्ट कराल आणि मदत घ्याल"],2,"सायबर बुलिंगमध्ये सहभागी होऊ नका. त्याची तक्रार करा आणि मदत घ्या."]
+]
 }
-];
+};
 
 let current=0;
 let points=0;
 let answered=false;
+let lang="en";
+
+function startGame(language){
+ lang=language;
+ document.getElementById("language").hidden=true;
+ document.getElementById("game").hidden=false;
+ document.getElementById("tagline").textContent=data[lang].tag;
+ document.getElementById("next").textContent=data[lang].next;
+ document.getElementById("homeLink").textContent=data[lang].home;
+ loadQuestion();
+}
 
 function loadQuestion(){
  answered=false;
+ const t=data[lang];
  document.getElementById("feedback").textContent="";
  document.getElementById("next").hidden=true;
  document.getElementById("progress").textContent=
- "CHALLENGE "+(current+1)+" / "+questions.length;
+ t.progress+" "+(current+1)+" / "+t.questions.length;
 
- const q=questions[current];
- document.getElementById("question").textContent=q.q;
-
+ const q=t.questions[current];
+ document.getElementById("question").textContent=q[0];
  const area=document.getElementById("answers");
  area.innerHTML="";
 
- q.a.forEach((answer,index)=>{
+ q[1].forEach((answer,index)=>{
   const btn=document.createElement("button");
   btn.textContent=answer;
   btn.onclick=()=>checkAnswer(index,btn);
@@ -169,19 +186,21 @@ function checkAnswer(index,button){
  if(answered)return;
  answered=true;
 
- const q=questions[current];
+ const q=data[lang].questions[current];
  const buttons=document.querySelectorAll("#answers button");
 
  buttons.forEach((b,i)=>{
   b.disabled=true;
-  if(i===q.c)b.style.border="2px solid #53dfaa";
+  if(i===q[2])b.style.border="2px solid #53dfaa";
  });
 
- if(index===q.c){
+ if(index===q[2]){
   points++;
-  document.getElementById("feedback").textContent="✅ CORRECT! "+q.e;
+  document.getElementById("feedback").textContent=
+  data[lang].correct+q[3];
  }else{
-  document.getElementById("feedback").textContent="❌ NOT QUITE. "+q.e;
+  document.getElementById("feedback").textContent=
+  data[lang].wrong+q[3];
   button.style.border="2px solid #ff7777";
  }
 
@@ -190,7 +209,7 @@ function checkAnswer(index,button){
 
 function nextQuestion(){
  current++;
- if(current<questions.length){
+ if(current<data[lang].questions.length){
   loadQuestion();
  }else{
   showResult();
@@ -198,26 +217,30 @@ function nextQuestion(){
 }
 
 function showResult(){
+ const t=data[lang];
  document.getElementById("game").hidden=true;
  document.getElementById("result").hidden=false;
+ document.getElementById("resultTitle").textContent=t.completed;
  document.getElementById("score").textContent=
- points+" / "+questions.length;
+ points+" / "+t.questions.length;
 
  document.getElementById("message").textContent=
- points===10?"Perfect! You are a Cyber Champion!":
- points>=7?"Great work! You are becoming a Cyber Detective!":
- "Good effort! Learn the safety tips and try again!";
+ points===10?t.perfect:
+ points>=7?t.great:t.tryAgain;
+
+ document.getElementById("restart").textContent=t.restart;
 }
 
 function restartGame(){
  current=0;
  points=0;
  document.getElementById("result").hidden=true;
- document.getElementById("game").hidden=false;
- loadQuestion();
+ document.getElementById("language").hidden=false;
+ document.getElementById("tagline").textContent=
+ "Become a Cyber Detective!";
+ document.getElementById("chooseTitle").textContent=
+ "Choose Your Language";
 }
-
-loadQuestion();
 </script>
 </body>
 </html>
