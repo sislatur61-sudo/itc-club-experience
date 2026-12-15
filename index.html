@@ -4,142 +4,229 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>ITC CLUB | Scan & Experience</title>
+<title>BRAIN TRAP | ICT CLUB</title>
 <style>
 *{box-sizing:border-box}
 body{
- margin:0;
- font-family:Arial,sans-serif;
- background:#071426;
- color:white;
- text-align:center;
+ margin:0;background:#071426;color:white;
+ font-family:Arial,sans-serif;text-align:center;
 }
-header{padding:25px 15px}
-.logo{font-size:15px;color:#54d9ff;letter-spacing:4px}
-h1{font-size:42px;margin:15px 0 5px}
-.subtitle{color:#a9c9e2}
-.hero{
- padding:45px 20px;
- background:linear-gradient(135deg,#102c51,#075b85);
+header{padding:22px}
+.logo{color:#55d6ff;letter-spacing:4px}
+h1{font-size:38px;margin:12px 0}
+p{line-height:1.6;color:#bdd3e8}
+main{max-width:650px;margin:auto;padding:15px}
+.panel{
+ background:#102943;border:1px solid #285077;
+ border-radius:18px;padding:22px;margin:15px 0;
 }
-.hero h2{font-size:30px}
-.hero p{color:#d0eaff;line-height:1.6}
-.container{
- max-width:850px;
- margin:auto;
- padding:25px 15px;
+select{
+ width:100%;padding:13px;border-radius:9px;
+ background:#193c5d;color:white;border:1px solid #55d6ff;
+ font-size:16px;
 }
-.grid{
- display:grid;
- grid-template-columns:repeat(2,1fr);
- gap:15px;
-}
-.card{
- background:#112943;
- padding:25px 12px;
- border:1px solid #244b70;
- border-radius:15px;
- color:white;
- cursor:pointer;
-}
-.card:hover{background:#17446b}
-.card .emoji{font-size:35px}
-.card h3{margin-bottom:5px}
-.card p{font-size:13px;color:#b8d3e9}
 button{
- background:#19bce8;
- color:#041629;
- border:0;
- padding:12px 20px;
- border-radius:9px;
- font-weight:bold;
- cursor:pointer;
+ padding:13px;border:0;border-radius:9px;
+ background:#16c5eb;color:#06182b;
+ font-weight:bold;cursor:pointer;
 }
-#game{
- display:none;
- margin-top:20px;
- padding:22px;
- background:#102943;
- border-radius:15px;
+button:disabled{opacity:.5;cursor:not-allowed}
+.answer{
+ display:block;width:100%;margin:10px 0;
+ background:#193c5d;color:white;
+ border:1px solid #37658c;text-align:left;
 }
-footer{padding:25px;color:#8ba8c3;font-size:13px}
-@media(max-width:450px){
- h1{font-size:34px}
- .grid{gap:10px}
- .card{padding:18px 8px}
-}
+.answer:hover:not(:disabled){background:#245982}
+#game{display:none}
+#feedback{font-weight:bold;min-height:28px}
+#next{width:100%;margin-top:10px}
+.small{font-size:13px;color:#91aec8}
+footer{padding:25px;color:#91aec8}
 </style>
 </head>
 <body>
-
 <header>
  <div class="logo">✦ ITC CLUB ✦</div>
- <h1>TECHVERSE</h1>
- <p class="subtitle">Your Digital Adventure Starts Here</p>
+ <h1>BRAIN TRAP 🧠</h1>
+ <p>Think Smart. Solve Fast. Reach the Top!</p>
 </header>
 
-<section class="hero">
- <h2>SCAN. PLAY. LEARN.</h2>
- <p>Welcome to a world of technology, puzzles,
- creativity and innovation.</p>
- <button onclick="showGame('brain')">START EXPLORING</button>
-</section>
+<main>
+ <section class="panel" id="start">
+  <h2>Welcome, Brain Explorer!</h2>
+  <p>Are you ready to challenge your brain?</p>
+  <p>Select your language:</p>
+  <select id="language">
+   <option value="en">English</option>
+   <option value="hi">हिन्दी</option>
+   <option value="mr">मराठी</option>
+  </select>
+  <br><br>
+  <button onclick="startGame()">START LEVEL 01</button>
+ </section>
 
-<main class="container">
- <h2>Choose Your Experience</h2>
- <div class="grid">
-  <div class="card" onclick="showGame('brain')">
-   <div class="emoji">🧠</div>
-   <h3>Brain Games</h3>
-   <p>Challenge your mind</p>
-  </div>
-  <div class="card" onclick="showGame('quiz')">
-   <div class="emoji">💻</div>
-   <h3>IT Quiz</h3>
-   <p>Test your tech knowledge</p>
-  </div>
-  <div class="card" onclick="showGame('cyber')">
-   <div class="emoji">🛡️</div>
-   <h3>Cyber Quest</h3>
-   <p>Become a cyber detective</p>
-  </div>
-  <div class="card" onclick="showGame('coding')">
-   <div class="emoji">👨‍💻</div>
-   <h3>Coding Zone</h3>
-   <p>Explore the coding world</p>
-  </div>
- </div>
+ <section class="panel" id="game">
+  <p id="progress"></p>
+  <h2 id="question"></h2>
+  <div id="answers"></div>
+  <p id="feedback"></p>
+  <button id="next" onclick="nextQuestion()" disabled>
+   NEXT LEVEL →
+  </button>
+ </section>
 
- <section id="game">
-  <h2 id="gameTitle">Welcome!</h2>
-  <p id="gameText">Choose an experience above.</p>
-  <button onclick="closeGame()">BACK TO HOME</button>
+ <section class="panel" id="result" style="display:none">
+  <h2>🎉 Challenge Completed!</h2>
+  <h3 id="score"></h3>
+  <p id="message"></p>
+  <button onclick="restart()">PLAY AGAIN</button>
  </section>
 </main>
 
 <footer>
- Made with creativity by ITC CLUB
- <br>Sharada International School, Latur
+ ITC CLUB | Sharada International School, Latur
  <br>Explore • Innovate • Create
 </footer>
 
 <script>
-function showGame(type){
- const data={
-  brain:["Brain Games","Get ready to challenge your brain! Real puzzles are coming soon."],
-  quiz:["IT Quiz","Test your knowledge of computers and technology! Quiz coming soon."],
-  cyber:["Cyber Quest","Learn how to stay safe in the digital world!"],
-  coding:["Coding Zone","Discover HTML, CSS, Python and more!"]
- };
+const questions = {
+en:[
+["What has hands but cannot clap?",
+["Robot","Clock","Tree","Book"],1,
+"A clock has hands, but cannot clap."],
+["What gets wetter as it dries?",
+["Towel","Sun","Paper","Fan"],0,
+"A towel gets wet while drying things."],
+["How many months have 28 days?",
+["1","2","6","12"],3,
+"Every month has at least 28 days."],
+["What has keys but no locks?",
+["Door","Piano","Box","Car"],1,
+"A piano has musical keys."],
+["What has a face and two hands but no arms or legs?",
+["Clock","Doll","Book","Chair"],0,
+"A clock has a face and two hands."]
+],
+hi:[
+["किसके हाथ होते हैं, लेकिन वह ताली नहीं बजा सकता?",
+["रोबोट","घड़ी","पेड़","किताब"],1,
+"घड़ी में हाथ होते हैं, लेकिन वह ताली नहीं बजा सकती।"],
+["कौन सी चीज़ सुखाते समय खुद गीली हो जाती है?",
+["तौलिया","सूरज","कागज़","पंखा"],0,
+"तौलिया चीज़ों को सुखाते समय गीला हो जाता है।"],
+["कितने महीनों में 28 दिन होते हैं?",
+["1","2","6","12"],3,
+"हर महीने में कम से कम 28 दिन होते हैं।"],
+["किसके पास चाबियाँ होती हैं लेकिन ताले नहीं?",
+["दरवाज़ा","पियानो","डिब्बा","कार"],1,
+"पियानो में संगीत की चाबियाँ होती हैं।"],
+["किसका चेहरा और दो हाथ होते हैं, लेकिन पैर नहीं?",
+["घड़ी","गुड़िया","किताब","कुर्सी"],0,
+"घड़ी का चेहरा और दो हाथ होते हैं।"]
+],
+mr:[
+["कशाला काटे असतात पण ते चावू शकत नाही?",
+["संगणक","घड्याळ","झाड","पुस्तक"],1,
+"घड्याळाला काटे असतात, पण ते चावू शकत नाही."],
+["कोणती वस्तू वाळवताना स्वतः ओली होते?",
+["टॉवेल","सूर्य","कागद","पंखा"],0,
+"टॉवेल वस्तू पुसताना ओला होतो."],
+["किती महिन्यांत २८ दिवस असतात?",
+["१","२","६","१२"],3,
+"प्रत्येक महिन्यात किमान २८ दिवस असतात."],
+["कशाकडे किल्ल्या आहेत पण कुलूप नाही?",
+["दरवाजा","पियानो","पेटी","गाडी"],1,
+"पियानोमध्ये संगीताच्या कळा असतात."],
+["कोणाला चेहरा आणि दोन हात आहेत, पण पाय नाहीत?",
+["घड्याळ","बाहुली","पुस्तक","खुर्ची"],0,
+"घड्याळाला चेहरा आणि दोन काटे असतात."]
+]
+};
+
+let current=0;
+let points=0;
+let selected="en";
+let finished=false;
+
+function startGame(){
+ selected=document.getElementById("language").value;
+ current=0;
+ points=0;
+ finished=false;
+ document.getElementById("start").style.display="none";
+ document.getElementById("result").style.display="none";
  document.getElementById("game").style.display="block";
- document.getElementById("gameTitle").innerText=data[type][0];
- document.getElementById("gameText").innerText=data[type][1];
- document.getElementById("game").scrollIntoView({behavior:"smooth"});
+ showQuestion();
 }
-function closeGame(){
+
+function showQuestion(){
+ const q=questions[selected][current];
+ document.getElementById("progress").innerText=
+ "LEVEL "+(current+1)+" / "+questions[selected].length+
+ "   |   SCORE: "+points;
+ document.getElementById("question").innerText=q[0];
+ document.getElementById("feedback").innerText="";
+ document.getElementById("next").disabled=true;
+ document.getElementById("next").innerText=
+ current===questions[selected].length-1?"SEE RESULTS":"NEXT LEVEL →";
+
+ const area=document.getElementById("answers");
+ area.innerHTML="";
+ q[1].forEach((answer,index)=>{
+  const btn=document.createElement("button");
+  btn.className="answer";
+  btn.innerText=String.fromCharCode(65+index)+". "+answer;
+  btn.onclick=()=>checkAnswer(index);
+  area.appendChild(btn);
+ });
+}
+
+function checkAnswer(index){
+ const q=questions[selected][current];
+ const buttons=document.querySelectorAll(".answer");
+ buttons.forEach((b,i)=>{
+  b.disabled=true;
+  if(i===q[2]) b.style.border="2px solid #40e6a0";
+ });
+ const feedback=document.getElementById("feedback");
+ if(index===q[2]){
+  points++;
+  feedback.innerText="✓ CORRECT! "+q[3];
+  feedback.style.color="#40e6a0";
+ }else{
+  feedback.innerText="✗ NOT QUITE! "+q[3];
+  feedback.style.color="#ffbd70";
+ }
+ document.getElementById("progress").innerText=
+ "LEVEL "+(current+1)+" / "+questions[selected].length+
+ "   |   SCORE: "+points;
+ document.getElementById("next").disabled=false;
+}
+
+function nextQuestion(){
+ current++;
+ if(current>=questions[selected].length){
+  showResult();
+ }else{
+  showQuestion();
+ }
+}
+
+function showResult(){
  document.getElementById("game").style.display="none";
+ document.getElementById("result").style.display="block";
+ document.getElementById("score").innerText=
+ "YOUR SCORE: "+points+" / "+questions[selected].length;
+ document.getElementById("message").innerText=
+ points===5?"Amazing! Perfect score!":
+ points>=3?"Great work! Keep challenging yourself!":
+ "Good try! Practice makes progress!";
+}
+
+function restart(){
+ document.getElementById("result").style.display="none";
+ document.getElementById("start").style.display="block";
 }
 </script>
-
 </body>
 </html>
